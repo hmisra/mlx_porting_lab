@@ -1,7 +1,7 @@
 # ============================================
 # Stage 1: Builder (install dependencies)
 # ============================================
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 
 WORKDIR /app
 
@@ -31,7 +31,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # ============================================
 # Stage 2: Development image
 # ============================================
-FROM python:3.12-slim AS development
+FROM python:3.14-slim AS development
 
 WORKDIR /app
 
@@ -54,7 +54,7 @@ CMD ["uvicorn", "api.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--re
 # ============================================
 # Stage 3: Production image (smaller & secure)
 # ============================================
-FROM python:3.12-slim AS production
+FROM python:3.14-slim AS production
 
 WORKDIR /app
 
