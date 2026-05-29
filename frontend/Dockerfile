@@ -1,7 +1,7 @@
 # ============================================
 # Stage 1: Builder (for production builds)
 # ============================================
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -24,7 +24,7 @@ RUN npm run build
 # ============================================
 # Stage 2: Development image
 # ============================================
-FROM node:20-alpine AS development
+FROM node:26-alpine AS development
 
 WORKDIR /app
 
@@ -43,7 +43,7 @@ CMD ["npm", "run", "dev"]
 # ============================================
 # Stage 3: Production image (small & secure) - Standalone
 # ============================================
-FROM node:20-alpine AS production
+FROM node:26-alpine AS production
 
 WORKDIR /app
 
