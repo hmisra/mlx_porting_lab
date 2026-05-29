@@ -1,0 +1,13 @@
+model_id: qwen2_0_5b
+adapter: hf_mlx_lm
+source:
+  hf_repo: Qwen/Qwen2.5-0.5B-Instruct
+target:
+  output_dir: artifacts/qwen2_0_5b
+  dtype: bf16
+validation:
+  strict_load: true
+  parity:
+    enabled: false
+  smoke:
+    enabled: true

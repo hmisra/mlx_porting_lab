@@ -1,0 +1,92 @@
+name: Bug report
+description: Report a problem with mlx-porting-lab (core lib, CLI, or Studio).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report. Please fill out the
+        sections below so we can reproduce and fix the issue quickly.
+
+        Before submitting, please search
+        [existing issues](https://github.com/hmisra/mlx_porting_lab/issues)
+        to avoid duplicates.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: Tell us what you saw, and what you expected to see instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro-steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce the behavior?
+      placeholder: |
+        1. Run `mlx-port convert-and-validate --manifest ...`
+        2. With this manifest: ...
+        3. See error
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: Where did you hit this bug?
+      options:
+        - macOS Apple Silicon
+        - Linux
+        - Docker
+    validations:
+      required: true
+
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Adapter
+      description: Which conversion adapter were you using (if any)?
+      options:
+        - hf_mlx_lm
+        - synthetic_tiny
+        - hidream
+        - personaplex
+        - other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / output
+      description: |
+        Paste any relevant log output, the conversion_report, or a stack trace.
+        This is rendered as a code block, so backticks are not needed.
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: |
+        Which version or commit of mlx-porting-lab are you running?
+        (e.g. a release tag, or the output of `git rev-parse HEAD`)
+      placeholder: "v0.1.0 or commit sha"
+    validations:
+      required: false

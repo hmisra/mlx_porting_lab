@@ -1,0 +1,20 @@
+model_id: personaplex_7b_v1
+adapter: personaplex
+source:
+  hf_repo: nvidia/personaplex-7b-v1
+  config_file: config.json
+  weights_file: model.safetensors
+  tokenizer_file: tokenizer_spm_32k_3.model
+  mimi_file: tokenizer-e351c8d8-checkpoint125.safetensors
+  voices_file: voices.tgz
+target:
+  output_dir: artifacts/personaplex_7b_v1
+  dtype: bf16
+  quantization: null
+validation:
+  strict_load: true
+  parity:
+    enabled: false
+  smoke:
+    enabled: true
+    optional: true

@@ -1,0 +1,14 @@
+model_id: synthetic_tiny
+adapter: synthetic_tiny
+source:
+  local: true
+target:
+  output_dir: artifacts/synthetic_tiny
+  dtype: fp32
+validation:
+  strict_load: true
+  parity:
+    enabled: true
+    tolerance:
+      max_abs_error: 1e-5
+      cosine_similarity: 0.99999

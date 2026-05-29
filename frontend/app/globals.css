@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-canvas text-ink;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Blueprint atmosphere: subtle grid + a fixed accent glow at top-left. */
+  body {
+    background-image:
+      radial-gradient(
+        1100px 700px at -5% -10%,
+        rgba(58, 215, 255, 0.18),
+        transparent 60%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 28px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.025) 0,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 28px
+      );
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(58, 215, 255, 0.18);
+  }
+
+  /* Thin, instrument-grade scrollbars everywhere. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #222a30 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #222a30;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b969d;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-panel border border-hairline rounded-xl;
+  }
+  .card-hover {
+    @apply transition-colors hover:border-accent/40;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-accent/15 text-accent border border-accent/30 px-4 py-2 text-sm font-medium transition hover:bg-accent/25 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-sm text-muted transition hover:text-ink hover:border-accent/30 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .input {
+    @apply w-full rounded-lg bg-canvas border border-hairline px-3 py-2 text-sm text-ink outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/20;
+  }
+  .label {
+    @apply text-xs uppercase tracking-wider text-faint font-mono;
+  }
+  .console {
+    @apply font-mono text-[12.5px] leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

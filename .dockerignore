@@ -1,0 +1,55 @@
+# === Python ===
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.venv/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.uv/
+**/.cache/
+
+# === Node / Frontend ===
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/.turbo/
+
+# === Large generated / binary data (very important for build speed) ===
+artifacts/
+hidream_shareable/
+**/*.safetensors
+**/*.pt
+**/*.pth
+**/*.bin
+**/*.zip
+
+# === Git / VCS / IDE ===
+.git/
+.gitignore
+.idea/
+.vscode/
+*.md
+!README.md
+!UI_DESIGN.md
+!COVERAGE.md
+
+# === OS / Misc ===
+.DS_Store
+Thumbs.db
+all_keys.txt
+neon_rose.png
+test_output.png
+receipts/
+examples/
+tests/
+run-dev.sh
+.dockerignore
+
+# === Docker (prevent recursive copy) ===
+docker-compose*.yml
+Dockerfile*
+**/.docker/

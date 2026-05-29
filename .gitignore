@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+artifacts/*
+!artifacts/.gitkeep
+receipts/*
+!receipts/.gitkeep
+
+# Frontend (Next.js / Node)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local agent / tooling artifacts
+.claude/
+.remember/
+.playwright-mcp/
+
+# Environment
+.env*
+
+# Stray development / delivery artifacts (review cleanup)
+hidream_shareable.zip
+hidream_shareable/
+neon_rose.png
+all_keys.txt
+*.safetensors
+*.zip
+
+# Images: ignore stray exports, but keep documentation assets + example images
+*.png
+!docs/assets/**/*.png
+!examples/**/*.png
+
+# Stray top-level scratch scripts (not part of the package or test suite)
+test_run_model.py
+test_hidream_inference.py
+print_params.py

@@ -1,0 +1,13 @@
+model_id: smollm2_135m
+adapter: hf_mlx_lm
+source:
+  hf_repo: HuggingFaceTB/SmolLM2-135M-Instruct
+target:
+  output_dir: artifacts/smollm2_135m
+  dtype: bf16
+validation:
+  strict_load: true
+  parity:
+    enabled: false
+  smoke:
+    enabled: true

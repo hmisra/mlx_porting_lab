@@ -1,0 +1,16 @@
+model_id: hidream_o1_image
+adapter: hidream
+source:
+  hf_repo: HiDream-ai/HiDream-O1-Image-Dev
+  local: false
+target:
+  output_dir: artifacts/hidream_o1_image
+  dtype: fp16
+  quantization: q8
+validation:
+  strict_load: false
+  parity:
+    enabled: false
+  smoke:
+    enabled: true
+    optional: false

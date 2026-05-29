@@ -1,0 +1,46 @@
+# docker-compose.yml
+# Production / default build
+# For development, use:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      target: production
+    container_name: mlx-porting-api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+    volumes:
+      # Persist converted models on the host so results are retrievable.
+      - ./artifacts:/app/artifacts
+    restart: unless-stopped
+    healthcheck:
+      # python:3.12-slim has no curl; use stdlib urllib instead.
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health',timeout=5).status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      target: production
+      args:
+        # NEXT_PUBLIC_* is baked at build time; the browser runs on the host,
+        # so it must reach the API at localhost, not the in-network 'api' host.
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    container_name: mlx-porting-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

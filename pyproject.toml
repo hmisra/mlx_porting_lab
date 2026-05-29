@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mlx_porting_lab"]
+
+[project]
+name = "mlx-porting-lab"
+version = "0.1.0"
+description = "End-to-End NVIDIA/PyTorch/HuggingFace to MLX Model Porting Pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+authors = [{ name = "Himanshu Misra", email = "himanshumisra1990@gmail.com" }]
+keywords = [
+    "mlx",
+    "apple-silicon",
+    "model-conversion",
+    "pytorch",
+    "huggingface",
+    "machine-learning",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: MacOS",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mlx>=0.19.0; sys_platform == 'darwin'",
+    "mlx[cpu]>=0.19.0; sys_platform == 'linux'",
+    "mlx-lm>=0.19.0",
+    "torch>=2.0.0",
+    "safetensors>=0.4.0",
+    "transformers>=4.40.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+hidream = [
+    "mlx-vlm>=0.1.0",
+    "huggingface_hub>=0.23.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+mlx-port = "mlx_porting_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hmisra/mlx_porting_lab"
+Repository = "https://github.com/hmisra/mlx_porting_lab"
+Documentation = "https://github.com/hmisra/mlx_porting_lab#readme"
+Issues = "https://github.com/hmisra/mlx_porting_lab/issues"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Non-package material: vendored sample, generated outputs, and standalone scratch scripts.
+extend-exclude = [
+    "hidream_shareable",
+    "artifacts",
+    "print_params.py",
+    "test_run_model.py",
+    "test_hidream_inference.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+# Only collect the maintained suite under tests/ so stray top-level scripts
+# are never picked up by a bare `pytest` invocation.
+testpaths = ["tests"]

@@ -1,0 +1,30 @@
+# docker-compose.dev.yml
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+services:
+  api:
+    build:
+      target: development
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+      - ENVIRONMENT=development
+    # Enable hot reload
+    command: uvicorn api.app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build:
+      target: development
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules          # Prevent host node_modules from leaking in
+    environment:
+      # NEXT_PUBLIC_API_URL is used by the browser, which runs on the host;
+      # host.docker.internal only resolves inside containers, so use localhost.
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - NODE_ENV=development
+    command: npm run dev
+    # For better Next.js hot reload performance
+    stdin_open: true
+    tty: true

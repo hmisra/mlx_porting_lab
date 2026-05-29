@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & discussions
+    url: https://github.com/hmisra/mlx_porting_lab/discussions
+    about: Ask questions, share ports, and discuss ideas with the community.
+  - name: Documentation
+    url: https://github.com/hmisra/mlx_porting_lab#readme
+    about: Setup, adapter guide, manifest schema, and the Studio walkthrough.

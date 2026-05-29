@@ -1,0 +1,3 @@
+# This file exists so the public directory is always present in the repository.
+# It prevents Docker build errors when trying to COPY the public folder in production builds.
+# You can safely delete this file once you add real assets (images, fonts, etc.) to /public.

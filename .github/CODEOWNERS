@@ -1,0 +1,10 @@
+# Code owners for mlx-porting-lab.
+#
+# These owners are requested for review automatically when a matching file
+# changes. Replace the placeholder team below with your actual GitHub
+# org/team handle (or individual @usernames) before relying on this.
+#
+# See: https://docs.github.com/articles/about-code-owners
+
+# Default owners for everything in the repository.
+* @hmisra
