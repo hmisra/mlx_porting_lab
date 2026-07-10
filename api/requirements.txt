@@ -2,5 +2,5 @@ fastapi>=0.115
 uvicorn[standard]>=0.30
 pydantic>=2.9
 python-multipart>=0.0.9
-websockets>=12.0
+websockets>=16.1
 # Note: the core library (mlx-porting-lab) is installed via the Dockerfile using -e .
